@@ -54,21 +54,39 @@ export default function Five() {
       {/* ── the valley branch ── */}
       <div className={`${WRAP} pb-24 md:pb-36`}>
         <article aria-labelledby="emek-title" className="relative overflow-hidden rounded-[1.75rem] bg-valley text-white">
-          <div aria-hidden="true" className="rf-furrows pointer-events-none absolute inset-0 opacity-[0.07]" />
-          <div className="relative px-6 py-12 sm:px-10 md:px-14 md:py-16 lg:px-16 lg:py-20">
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="rv font-heebo font-semibold text-white/90 text-[0.95rem]">{emek.kicker}</p>
-                <Title id="emek-title" as="h3" title={emek.title} size="md" tone="white" accent className="mt-3" />
+          {/* the valley at sunset — the group on the hill, the coach facing them.
+              The photo melts into the field green, and the title sits where it fades. */}
+          <div className="relative aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/8]">
+            <img
+              src={emek.image}
+              alt={emek.imageAlt}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_62%] lg:object-[50%_52%]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 -bottom-px"
+              style={{ background: 'linear-gradient(to bottom, rgba(47,93,70,0) 30%, rgba(47,93,70,0.55) 62%, rgba(47,93,70,0.92) 86%, #2f5d46 100%)' }}
+            />
+            <div className="absolute inset-x-0 bottom-0 px-6 pb-2 sm:px-10 md:px-14 lg:px-16">
+              <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="rv font-heebo font-semibold text-white text-[0.95rem] [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">{emek.kicker}</p>
+                  <Title id="emek-title" as="h3" title={emek.title} size="md" tone="white" accent className="mt-3 [text-shadow:0_2px_24px_rgba(0,0,0,0.3)]" />
+                </div>
+                <DatePill className="hidden md:inline-flex" />
               </div>
-              <p className="rv inline-flex items-center gap-3 self-start rounded-full bg-white/10 px-5 py-2.5 font-heebo text-sm text-white/85 ring-1 ring-white/15 md:self-auto">
-                <span className="font-bold text-white" dir="ltr">{emek.date}</span>
-                <span aria-hidden="true" className="h-3.5 w-px bg-white/30" />
-                {emek.dateLabel}
-              </p>
             </div>
+          </div>
 
-            <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-20">
+          <div className="relative px-6 pb-12 pt-10 sm:px-10 md:px-14 md:pb-16 lg:px-16 lg:pb-20">
+            <div
+              aria-hidden="true"
+              className="rf-furrows pointer-events-none absolute inset-0 opacity-[0.07]"
+              style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 10rem)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 10rem)' }}
+            />
+            <DatePill className="relative mb-10 inline-flex md:hidden" />
+            <div className="relative mt-2 md:mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-20">
               <div className="space-y-5 max-w-xl">
                 {emek.paragraphs.map((p, i) => (
                   <p
@@ -94,7 +112,7 @@ export default function Five() {
               </dl>
             </div>
 
-            <div className="mt-14 md:mt-20 border-t border-white/15 pt-10 md:pt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-20">
+            <div className="relative mt-14 md:mt-20 border-t border-white/15 pt-10 md:pt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-20">
               <div className="rv">
                 <h4 className="font-heebo font-bold text-white text-base md:text-lg">{emek.collabsTitle}</h4>
                 <ul className="mt-4 flex flex-wrap gap-2.5">
@@ -116,5 +134,16 @@ export default function Five() {
         </article>
       </div>
     </section>
+  )
+}
+
+/** The branch's opening date — over the photo on wide screens, under it on phones. */
+function DatePill({ className = '' }) {
+  return (
+    <p className={`rv items-center gap-2.5 self-start whitespace-nowrap rounded-full bg-valley/60 px-4 py-2.5 font-heebo text-[0.8125rem] text-white/90 sm:gap-3 sm:px-5 sm:text-sm ring-1 ring-white/20 backdrop-blur-sm md:self-auto ${className}`}>
+      <span className="font-bold text-white" dir="ltr">{emek.date}</span>
+      <span aria-hidden="true" className="h-3.5 w-px bg-white/30" />
+      {emek.dateLabel}
+    </p>
   )
 }

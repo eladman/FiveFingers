@@ -41,7 +41,7 @@ export default function Values() {
         <Title id="values-title" title={values.title} tone="white" className="mx-auto max-w-4xl text-center" />
 
         <ol className="vl-field mt-14 md:mt-20 flex flex-col gap-2.5 md:h-[480px] lg:h-[540px] md:flex-row md:items-end md:gap-4 lg:gap-5">
-          {values.items.map((name, i) => {
+          {values.items.map(({ name, sub }, i) => {
             const p = PILLARS[i]
             return (
               <li
@@ -53,8 +53,15 @@ export default function Values() {
                   className="vl-pillar rf-crop relative flex h-full w-[var(--w)] items-center rounded-2xl px-5 md:h-[var(--h)] md:w-full md:items-start md:rounded-b-lg md:rounded-t-[1.6rem] md:px-6 md:py-6 lg:px-7 lg:py-7"
                   style={{ '--plot': p.bg, '--ang': `${p.ang}deg` }}
                 >
-                  <span className="vl-name font-ragmarom text-navy-deep leading-none" style={{ fontSize: 'clamp(1.9rem, 3.1vw, 3.2rem)' }}>
-                    {name}
+                  <span className="vl-name flex items-baseline gap-3 md:flex-col md:items-start md:gap-2.5">
+                    <span className="font-ragmarom text-navy-deep leading-none" style={{ fontSize: 'clamp(1.9rem, 3.1vw, 3.2rem)' }}>
+                      {name}
+                    </span>
+                    {sub && (
+                      <span className="font-heebo font-semibold text-navy-deep/75 leading-tight text-[0.9rem] md:text-base lg:text-lg">
+                        {sub}
+                      </span>
+                    )}
                   </span>
                 </div>
               </li>
