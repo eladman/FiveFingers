@@ -4,9 +4,9 @@ import { contact, day, donate, hero, offer, partner, partners, place, story, val
 
 export const CHAPTERS = [
   { id: 'top', label: hero.title },
-  { id: 'story', label: story.kicker },
   { id: 'why', label: why.kicker },
   { id: 'what', label: what.kicker },
+  { id: 'story', label: story.kicker },
   { id: 'values', label: values.kicker },
   { id: 'place', label: place.kicker },
   { id: 'day', label: day.kicker },

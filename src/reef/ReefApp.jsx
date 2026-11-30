@@ -67,10 +67,10 @@ export default function ReefApp() {
       <Chrome />
       <main id="main">
         <Hero />
-        <Story />
-        <WayBridge variant="continue" />
         <Why />
         <What />
+        <Story />
+        <WayBridge variant="continue" />
         <Values />
         <Place />
         <Day />

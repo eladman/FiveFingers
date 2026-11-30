@@ -78,7 +78,7 @@ export default function TopBar({ index }) {
               rel="noopener noreferrer"
               className={`inline-flex items-center min-h-[44px] rounded-full px-5 md:px-6 font-heebo text-sm font-bold transition-colors duration-300 ease-brand bg-navy text-white hover:bg-navy-light active:scale-[0.97] ${focusRing}`}
             >
-              דברו עם גיא
+              דברו איתנו
             </a>
           </div>
         </div>

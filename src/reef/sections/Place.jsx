@@ -128,6 +128,22 @@ export default function Place() {
           </div>
         </figure>
 
+        {/* and inside: the interior plan of the building */}
+        <figure className="mt-20 md:mt-28" aria-labelledby="place-inside-title">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 lg:gap-16 items-end">
+            <h3 id="place-inside-title" className="rv font-ragmarom text-navy leading-none" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.9rem)' }}>
+              {place.inside.title}
+            </h3>
+            <p className="rv max-w-2xl font-heebo text-navy/75 leading-relaxed" style={{ fontSize: 'clamp(1.02rem, 1.15vw, 1.15rem)' }}>
+              {place.inside.text}
+            </p>
+          </div>
+          <div className="rv mt-8 md:mt-10 overflow-hidden rounded-[1.75rem] bg-[#cfcfcc] shadow-[0_40px_90px_-34px_rgba(8,16,40,0.4)]">
+            <img src={place.inside.image} alt={place.inside.imageAlt} loading="lazy" width="1600" height="485" className="block h-auto w-full" />
+          </div>
+          <figcaption className="mt-3 font-heebo text-sm text-navy/60">{place.inside.credit}</figcaption>
+        </figure>
+
         <ul className="mt-14 md:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
           {place.spaces.map((space) => {
             const pinIndex = pins.findIndex((p) => p.id === space.pin)

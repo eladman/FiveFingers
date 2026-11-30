@@ -126,7 +126,7 @@ export default function Day() {
                   </p>
                   {s.show && (
                     <div className="lg:hidden mt-6 overflow-hidden rounded-3xl aspect-[4/3] shadow-[0_24px_60px_-18px_rgba(8,16,40,0.3)]">
-                      <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+                      <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: img.position }} />
                     </div>
                   )}
                 </li>
@@ -153,6 +153,7 @@ export default function Day() {
                     data-on={key === activeImage}
                     aria-hidden={key !== activeImage}
                     className="rf-day-photo absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: img.position }}
                   />
                 ))}
                 {/* the hour, as light across the frame */}

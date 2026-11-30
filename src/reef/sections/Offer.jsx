@@ -9,7 +9,7 @@ const BASE = 'היי גיא, יש לנו קבוצה ונשמח לבנות יחד
 /**
  * What a group can do here and who it is for — as a working tool, not a
  * catalogue. Pick the kinds of day that interest you and who you are; the
- * message to גיא is written for you as you choose. Choosing is optional:
+ * WhatsApp message to us (it reaches גיא) is written for you as you choose. Choosing is optional:
  * with nothing picked the button still opens the same conversation.
  */
 export default function Offer() {

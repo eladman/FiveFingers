@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { ArrowUpLeft } from 'lucide-react'
-import { partners } from '../content'
+import { partners, yoav } from '../content'
 import { Para, Title, WRAP, useSectionMotion } from '../shared'
 
 /**
@@ -43,6 +43,31 @@ export default function Partners() {
             </li>
           ))}
         </ul>
+
+        {/* the way goes on after the valley: our alumni program */}
+        <aside aria-labelledby="yoav-title" className="rv relative mt-16 md:mt-24 overflow-hidden rounded-[1.75rem] bg-navy text-white">
+          <div aria-hidden="true" className="rf-furrows pointer-events-none absolute inset-0 opacity-[0.06]" />
+          <div className="relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-center gap-7 md:gap-12 px-6 py-9 sm:px-10 md:px-12 md:py-11">
+            <div>
+              <p className="font-heebo font-semibold text-orange text-[0.95rem]">{yoav.kicker}</p>
+              <h3 id="yoav-title" className="mt-1.5 font-ragmarom leading-none" style={{ fontSize: 'clamp(2rem, 3.2vw, 3rem)' }}>
+                {yoav.title}
+              </h3>
+              <p className="mt-4 max-w-2xl font-heebo text-white/85 leading-relaxed" style={{ fontSize: 'clamp(1rem, 1.2vw, 1.15rem)' }}>
+                {yoav.text}
+              </p>
+            </div>
+            <a
+              href={yoav.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 justify-self-start whitespace-nowrap rounded-full bg-orange px-7 py-3.5 font-heebo font-bold text-navy-deep transition-transform duration-300 ease-brand hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            >
+              {yoav.cta}
+              <ArrowUpLeft size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   )
