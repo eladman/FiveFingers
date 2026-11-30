@@ -10,6 +10,7 @@ import Place from './sections/Place'
 import Day from './sections/Day'
 import Offer from './sections/Offer'
 import Valley from './sections/Valley'
+import Five from './sections/Five'
 import Partners from './sections/Partners'
 import Vision from './sections/Vision'
 import Join from './sections/Join'
@@ -77,6 +78,7 @@ export default function ReefApp() {
         <WayBridge variant="onward" />
         <Offer />
         <Valley />
+        <Five />
         <Partners />
         <Vision />
         <Join />

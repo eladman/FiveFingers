@@ -1,6 +1,6 @@
 // The page's chapters, in order, named by the brief's own section labels.
 // They are the stops along the way: the desktop rail and the phone menu.
-import { contact, day, donate, hero, offer, partner, partners, place, story, valley, values, vision, what, why } from './content'
+import { contact, day, donate, five, hero, offer, partner, partners, place, story, valley, values, vision, what, why } from './content'
 
 export const CHAPTERS = [
   { id: 'top', label: hero.title },
@@ -12,6 +12,7 @@ export const CHAPTERS = [
   { id: 'day', label: day.kicker },
   { id: 'offer', label: offer.kicker },
   { id: 'valley', label: valley.kicker },
+  { id: 'five', label: five.kicker },
   { id: 'partners', label: partners.kicker },
   { id: 'vision', label: vision.kicker },
   { id: 'partner', label: partner.kicker },
