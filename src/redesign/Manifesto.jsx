@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { GAP } from '../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -136,7 +137,7 @@ export default function Manifesto() {
                       className={`mf-word inline-block ${hl ? 'text-orange' : ''}`}
                       style={{ marginInlineEnd: '0.26em' }}
                     >
-                      {w}
+                      {w}{GAP}
                     </span>
                   ))}
                 </p>

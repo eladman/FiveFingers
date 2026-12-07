@@ -10,6 +10,7 @@ import { initAnalytics } from './lib/visits.js'
 import { initConsent, trackEvent } from './lib/consent.js'
 import { captureAttribution } from './lib/attribution.js'
 import { onRouteChange } from './lib/router.js'
+import { emptyRoot } from './lib/prerendered.js'
 
 // Momentum smooth-scroll for the whole site (no-op under reduced-motion).
 initSmoothScroll()
@@ -28,7 +29,7 @@ onRouteChange(() => trackEvent('virtual_page_view', { page_path: window.location
 
 const hash = window.location.hash
 
-createRoot(document.getElementById('root')).render(
+createRoot(emptyRoot()).render(
   <StrictMode>
     {hash === '#variants' ? <DesignShowcase /> :
      hash === '#showcase' ? <HeroShowcase /> :

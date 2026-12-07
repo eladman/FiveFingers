@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import { hero } from '../../data/liabahData'
 import { agePages, agePageOrder } from '../../data/liabahAgeData'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,6 +37,9 @@ const AGE_CARDS = agePageOrder.map((id, i) => {
 })
 
 function Chars({ text }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (

@@ -3,6 +3,7 @@ import { Home, Flame, BadgeCheck, Plus, X, Check } from 'lucide-react'
 import useReveal from '../../hooks/useReveal'
 import { includes } from '../content'
 import { Heading, goToRegister } from '../shared'
+import { SSR } from '../../lib/ssr'
 
 const ICONS = { home: Home, shabbat: Flame, free: BadgeCheck }
 
@@ -66,6 +67,24 @@ export default function Includes() {
             </li>
           ))}
         </ul>
+
+        {/* Prerendered HTML only: in the browser each tile opens a sheet with this
+            text. A crawler never opens one, so the sheets are laid out in full. */}
+        {SSR && includes.featured.map((item) => item.details && (
+          <section key={item.id}>
+            <h3>{item.title}</h3>
+            <p>{item.details.lead}</p>
+            <ul>
+              {item.details.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
+            {item.details.quote && (
+              <figure>
+                <blockquote>״{item.details.quote.text}״</blockquote>
+                <figcaption>{item.details.quote.name}</figcaption>
+              </figure>
+            )}
+          </section>
+        ))}
 
         <ul className="mt-4 md:mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
           {includes.facts.map((f) => {

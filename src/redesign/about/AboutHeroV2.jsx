@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { HERO_META } from '../../data/aboutData'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,9 @@ gsap.registerPlugin(ScrollTrigger)
  */
 
 function Chars({ text, cls = '' }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (

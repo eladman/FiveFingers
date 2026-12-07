@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import VideoFacade from './VideoFacade'
+import { GAP } from '../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -108,7 +109,7 @@ export default function IntroV2() {
         >
           {STATEMENT.map((w, i) => (
             <span key={i} className="in2-word inline-block overflow-hidden align-bottom" style={{ marginInlineEnd: '0.26em' }}>
-              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}</span>
+              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}{GAP}</span>
             </span>
           ))}
         </h2>

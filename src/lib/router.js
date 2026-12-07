@@ -49,7 +49,20 @@ export function normalizePath(p) {
   return clean === '' ? '/' : clean
 }
 
-export function resolveView(pathname = window.location.pathname) {
+/**
+ * The path being rendered. In the browser that is the address bar. At build
+ * time there is no address bar: the prerender step (src/entry-server.jsx) names
+ * the page it is about to render with setServerPath, one page at a time.
+ */
+let serverPath = '/'
+export function setServerPath(path) {
+  serverPath = path
+}
+export function currentPath() {
+  return typeof window === 'undefined' ? serverPath : window.location.pathname
+}
+
+export function resolveView(pathname = currentPath()) {
   const p = normalizePath(pathname)
   // Both the hall (/memorial) and each person (/memorial/<slug>) render the
   // same component — it switches internally without remounting.
@@ -58,7 +71,7 @@ export function resolveView(pathname = window.location.pathname) {
 }
 
 /** ROSTER index for /memorial/<slug>; -1 means the hall itself. */
-export function memorialIndexFromPath(pathname = window.location.pathname) {
+export function memorialIndexFromPath(pathname = currentPath()) {
   const p = normalizePath(pathname)
   if (!p.startsWith('/memorial/')) return -1
   const slug = p.slice('/memorial/'.length)
@@ -83,7 +96,7 @@ export function navigate(to, { replace = false } = {}) {
 }
 
 /** Paths served by separate HTML entries (hazanek.html, lectures.html, …). */
-const STANDALONE_PREFIXES = ['/hazanek', '/lectures', '/coaches-course', '/f/']
+const STANDALONE_PREFIXES = ['/hazanek', '/reef', '/lectures', '/coaches-course', '/f/']
 export function isStandalonePage(pathname) {
   const p = normalizePath(pathname)
   return STANDALONE_PREFIXES.some((s) => (s.endsWith('/') ? p.startsWith(s) : p === s || p.startsWith(s + '/')))

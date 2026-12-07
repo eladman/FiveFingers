@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ChevronLeft, ChevronRight, Maximize2, MapPin } from 'lucide-react'
 import { place } from '../content'
 import { Title, WRAP, focusRing, reducedMotion, useSectionMotion } from '../shared'
+import { SSR } from '../../lib/ssr'
 
 const ZOOM = 2.1
 
@@ -104,7 +105,14 @@ export default function Place() {
                     </span>
                   </p>
                   <div key={step} className="cat-panel-body mt-0.5">
-                    {current ? (
+                    {SSR ? (
+                      /* prerendered HTML: every stop of the tour, not only the one being viewed */
+                      <ul>
+                        {pins.map((pin) => (
+                          <li key={pin.id}>{pin.name} · {pin.text}</li>
+                        ))}
+                      </ul>
+                    ) : current ? (
                       <p className="font-heebo text-navy leading-snug">
                         <span className="font-bold">{current.name}</span>
                         <span className="text-navy/70"> · {current.text}</span>

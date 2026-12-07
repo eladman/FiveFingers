@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '../../components/ui/Button'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,9 @@ const HERO_IMAGE = '/our_product_pics/collab_pic.webp'
 const META = ['50,000+ שעות אימון והדרכה', '10,000+ בוגרים וחניכים', '100+ ארגונים שותפים']
 
 function Chars({ text }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (

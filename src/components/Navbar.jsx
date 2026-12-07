@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import logo from '../assets/logo.png'
 import Button from './ui/Button'
-import { onRouteChange, normalizePath } from '../lib/router'
+import { onRouteChange, normalizePath, currentPath } from '../lib/router'
 
 const NAV_LINKS = [
   { label: 'קבוצות הנוער', href: '/liabah' },
@@ -19,9 +19,7 @@ const NAV_LINKS = [
 export default function Navbar({ onContactOpen, forceLifted = false }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activePath, setActivePath] = useState(
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
-  )
+  const [activePath, setActivePath] = useState(() => normalizePath(currentPath()))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80)

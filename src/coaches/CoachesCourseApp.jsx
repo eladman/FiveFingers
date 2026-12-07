@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, useInView, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, animate as motionAnimate } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { getAttribution, getAttributionJson, newLeadId } from '../lib/attribution.js'
+import { faqItems } from './faq.js'
 
 /* ─── Animation helpers ─── */
 const fadeUp = {
@@ -249,7 +250,7 @@ function Hero() {
               transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
               className="inline-block ml-2"
             >
-              {word}
+              {word}{import.meta.env.SSR && ' '}
             </motion.span>
           ))}
         </motion.p>
@@ -735,7 +736,8 @@ function AnimatedCounter({ target, suffix = '', label }) {
   const isInView = useInView(ref, { once: true, amount: 0.5 })
   const count = useMotionValue(0)
   const rounded = useTransform(count, (v) => Math.round(v).toLocaleString('he-IL'))
-  const [display, setDisplay] = useState('0')
+  // The prerendered HTML states the real figure; only the browser counts up to it.
+  const [display, setDisplay] = useState(import.meta.env.SSR ? target.toLocaleString('he-IL') : '0')
   const lineScale = useSpring(0, { stiffness: 100, damping: 20 })
 
   useEffect(() => {
@@ -899,14 +901,6 @@ const targetCards = [
 
 
 /* ─── FAQ ─── */
-const faqItems = [
-  { q: 'מתי מתחיל הקורס?', a: 'מועד פתיחת המחזור הבא יפורסם בקרוב. השאירו פרטים בטופס ונעדכן אתכם ראשונים.' },
-  { q: 'כמה זמן נמשך הקורס?', a: 'הקורס הינו 8 מפגשים.' },
-  { q: 'באיזה ימים מתקיים הקורס?', a: 'הקורס מתקיים בימי שישי, בנוסף תקחו חלק בהתנסויות בשטח בימי ראשון/שני' },
-  { q: 'האם יש תשלום על הקורס?', a: 'אתם לא משלמים, אנחנו משלמים לך :). ההשתתפות מותנית בהתחייבות לשנה.' },
-  { q: 'איפה מתקיים הקורס?', a: 'מטה חמש אצבעות, הצדף 2, ארנה הרצליה.' },
-  { q: 'האם צריך ניסיון קודם באימון?', a: 'לא. הקורס מיועד גם למי שלא אימן בעבר אך מגיע עם מוטיבציה, רקע ספורטיבי ורצון להוביל.' },
-]
 
 function FAQ() {
   const [openIndex, setOpenIndex] = useState(null)

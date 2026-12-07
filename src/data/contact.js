@@ -12,6 +12,22 @@ export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP}`
 export const PHONE_HREF = `tel:+${WHATSAPP}`
 export const EMAIL_HREF = `mailto:${EMAIL}`
 
+// The movement's headquarters. Feeds the structured data and llms.txt that
+// search engines and AI assistants read (src/lib/structuredData.js).
+export const ADDRESS = {
+  street: 'הצדף 2, ארנה הרצליה',
+  city: 'הרצליה',
+  country: 'IL',
+}
+export const ADDRESS_DISPLAY = `מטה חמש אצבעות, ${ADDRESS.street}`
+
+// The movement's own social accounts.
+export const SOCIAL = [
+  'https://www.instagram.com/five_fingers_israel',
+  'https://www.facebook.com/5ivefingers',
+  'https://www.tiktok.com/@five_fingers_israel',
+]
+
 // עמיר's direct line — used whenever someone is reaching out to Amir
 // specifically (the "קשר עם עמיר" interest, the /amir page) instead of the
 // movement's general number.

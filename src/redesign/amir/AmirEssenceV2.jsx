@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { STAGE, STATS } from '../../data/amirData'
+import { GAP } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -87,7 +88,7 @@ export default function AmirEssenceV2() {
         >
           {STATEMENT.map((w, i) => (
             <span key={i} className="aes-word inline-block overflow-hidden align-bottom" style={{ marginInlineEnd: '0.26em' }}>
-              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}</span>
+              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}{GAP}</span>
             </span>
           ))}
         </h2>

@@ -111,7 +111,9 @@ const PHONE_MQ = '(max-width: 767px)'
 const NAV_CLEARANCE = 96
 
 function useIsPhone() {
-  const [phone, setPhone] = useState(() => window.matchMedia(PHONE_MQ).matches)
+  // The prerendered HTML uses the stack: it lays out every product's full text,
+  // where the desktop row shows only the one that is selected.
+  const [phone, setPhone] = useState(() => import.meta.env.SSR || window.matchMedia(PHONE_MQ).matches)
   useEffect(() => {
     const mq = window.matchMedia(PHONE_MQ)
     const on = () => setPhone(mq.matches)

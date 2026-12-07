@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Instagram } from 'lucide-react'
 import { roster } from '../../data/teamData'
+import { GAP } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -98,7 +99,7 @@ export default function TeamEssenceV2() {
         >
           {STATEMENT.map((w, i) => (
             <span key={i} className="tes-word inline-block overflow-hidden align-bottom" style={{ marginInlineEnd: '0.26em' }}>
-              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}</span>
+              <span className={`inline-block will-change-transform ${w.hl ? 'text-orange-ink' : ''}`}>{w.t}{GAP}</span>
             </span>
           ))}
         </h2>

@@ -7,6 +7,7 @@ import { GlowField, SelectField, DateField, SubmitButton } from '../contactField
 import { YOUTH_GROUP_FIELDS, YOUTH_GROUP_PRODUCT } from '../../data/youthGroupFields'
 import { trackEvent } from '../../lib/consent'
 import { getAttribution, getAttributionJson, newLeadId } from '../../lib/attribution'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -262,6 +263,41 @@ function TeamInterestForm({ team, city, onBack }) {
   )
 }
 
+/**
+ * Prerendered HTML only (see src/lib/ssr.js). In the browser a city's details
+ * open in a panel on click. A crawler never clicks, so the same details — area
+ * manager, venue, training days and every group — are laid out in full here.
+ */
+function AreaDirectory() {
+  return (
+    <div>
+      {locations.map((loc) => (
+        <section key={loc.id}>
+          <h3>קבוצות הנוער ב{loc.city} · אזור {loc.region}</h3>
+          <p>
+            {loc.manager ? `מנהל/ת אזור: ${loc.manager}. ` : ''}
+            {loc.venue ? `מקום האימונים: ${loc.venue}. ` : ''}
+            ימי אימון: {loc.days}.
+          </p>
+          <ul>
+            {loc.teams.map((t) => (
+              <li key={t.name}>
+                {[
+                  teamLabel(t.name, loc.city),
+                  t.coach && `מאמן/ת ${t.coach}`,
+                  t.hours,
+                  t.venue,
+                  t.note,
+                ].filter(Boolean).join(' · ')}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
 export default function LiabahMap() {
   const ref = useRef(null)
   const [selected, setSelected] = useState(null) // clicked city → detail panel
@@ -333,6 +369,8 @@ export default function LiabahMap() {
             />
           ))}
         </div>
+
+        {SSR && <AreaDirectory />}
 
         {/* Fallback — for towns not yet on the list */}
         <div className="lm-animate flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-2xl border border-dashed border-navy/15 bg-white/40 px-6 py-5 mb-24">

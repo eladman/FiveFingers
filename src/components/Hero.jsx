@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from './ui/Button'
+import { SSR } from '../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -15,6 +16,9 @@ const IMAGES = [
 ]
 
 function SplitText({ children, wordClass }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return children + ' '
   return (
     <span className={wordClass}>
       {[...children].map((char, i) => (

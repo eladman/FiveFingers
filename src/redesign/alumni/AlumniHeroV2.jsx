@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '../../components/ui/Button'
 import { HERO, YOAV_URL } from '../../data/alumniData'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,6 +18,9 @@ gsap.registerPlugin(ScrollTrigger)
 const META = ['+5,000 בוגרים ובוגרות', 'תוכנית יואב · תוכנית הדגל']
 
 function Chars({ text }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (

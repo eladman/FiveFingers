@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '../../components/ui/Button'
 import { PORTRAIT, STAGE, SOCIALS } from '../../data/amirData'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -19,6 +20,9 @@ const META = ['קצין שייטת 13', 'מייסד ויו״ר חמש אצבעו
 const PODCAST_HREF = SOCIALS.find((s) => s.key === 'podcast')?.href
 
 function Chars({ text }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (

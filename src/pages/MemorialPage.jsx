@@ -428,7 +428,7 @@ function parseRoute() {
   if (index >= 0) return { view: 'person', index, scroll: 'top' }
   // #hall means "past the dedication, at the wall". On a direct load we scroll
   // there ourselves; an in-page click is handled by smoothScroll.js instead.
-  const scroll = window.location.hash === '#hall' ? 'wall' : 'top'
+  const scroll = typeof window !== 'undefined' && window.location.hash === '#hall' ? 'wall' : 'top'
   return { view: 'hall', index: -1, scroll }
 }
 
@@ -558,11 +558,25 @@ export default function MemorialPage({ onContactOpen }) {
 
   const isPerson = route.view === 'person'
 
+  // Build-time HTML (src/entry-server.jsx). Effects don't run there, so the
+  // wall and the person's page — which the effects above normally inject — are
+  // written straight into the markup, from the same string builders. Only the
+  // view this URL shows is emitted, so each prerendered page has one <main>.
+  const SSR = import.meta.env.SSR
+  let serverWall, serverPerson
+  if (SSR && !isPerson) serverWall = { __html: wallHTML() }
+  if (SSR && isPerson) {
+    const entry = ROSTER[route.index]
+    const id = entry.id && FALLEN[entry.id] ? entry.id : null
+    serverPerson = { __html: id ? renderFull(id, route.index) : renderPlaceholder(entry, route.index) }
+  }
+
   return (
     <div className="memorial-page" ref={rootRef}>
       <Navbar onContactOpen={onContactOpen} />
 
       {/* LAYER 1 + 2 — the hall */}
+      {!(SSR && isPerson) && (
       <main className={`view${!isPerson ? ' is-active' : ''}`} role="main">
         <section className="opening" aria-labelledby="opening-title" ref={openingRef}>
           <div className="opening__mosaic" ref={mosaicRef} aria-hidden="true" />
@@ -598,13 +612,16 @@ export default function MemorialPage({ onContactOpen }) {
               ואת מה שהשאירו אחריהם.
             </p>
           </div>
-          <div className="wall" id="wall" role="list" aria-label="רשימת הנופלים" ref={wallRef} />
+          <div className="wall" id="wall" role="list" aria-label="רשימת הנופלים" ref={wallRef} dangerouslySetInnerHTML={serverWall} />
           <div className="hall__floor" aria-hidden="true" />
         </section>
       </main>
+      )}
 
       {/* LAYER 3 — a person's page (filled imperatively) */}
-      <main className={`view person${isPerson ? ' is-active' : ''}`} role="main" ref={personRef} />
+      {!(SSR && !isPerson) && (
+        <main className={`view person${isPerson ? ' is-active' : ''}`} role="main" ref={personRef} dangerouslySetInnerHTML={serverPerson} />
+      )}
 
       <MemorialFooter onContactOpen={onContactOpen} />
     </div>

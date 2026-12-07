@@ -219,6 +219,10 @@ export default function AccessibilityWidget() {
     compensateFilter = 'none'
   }
 
+  // A floating control for visitors, portalled into <body>. Not page content,
+  // and there is no <body> at build time, so the prerendered HTML leaves it out.
+  if (import.meta.env.SSR) return null
+
   return createPortal(
     <>
       {/* Trigger button */}

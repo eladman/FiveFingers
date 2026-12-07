@@ -128,13 +128,19 @@ export function applyMeta(view) {
  * driven — one entry per person rather than a fixed route.
  */
 export function applyPersonMeta(name, slug, feminine) {
-  applyRaw(
-    `${name} ז״ל · היכל הזיכרון${SUFFIX}`,
-    feminine
+  const { title, description, path } = personMeta(name, slug, feminine)
+  applyRaw(title, description, SITE_URL + path)
+}
+
+/** The same strings, for the prerender step to bake into that person's page. */
+export function personMeta(name, slug, feminine) {
+  return {
+    path: `/memorial/${slug}`,
+    title: `${name} ז״ל · היכל הזיכרון${SUFFIX}`,
+    description: feminine
       ? `לזכרה של ${name} ז״ל, בוגרת תנועת חמש אצבעות שנפלה במלחמת חרבות ברזל.`
       : `לזכרו של ${name} ז״ל, בוגר תנועת חמש אצבעות שנפל במלחמת חרבות ברזל.`,
-    `${SITE_URL}/memorial/${slug}`,
-  )
+  }
 }
 
 function applyRaw(title, description, canonical) {

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { vision } from '../content'
 import { WRAP, reducedMotion, useSectionMotion } from '../shared'
+import { SSR } from '../../lib/ssr'
 
 /**
  * The vision, as one sentence someone will say one day — written out letter
@@ -44,6 +45,8 @@ export default function Vision() {
           className="vi-quote mt-3 md:mt-4 font-ragmarom text-navy leading-[0.9] tracking-[-0.02em]"
           style={{ fontSize: 'clamp(3.2rem, 10.5vw, 10.5rem)' }}
         >
+          {/* prerendered HTML gets the plain quote; the per-character spans are for the reveal */}
+          {SSR ? vision.quote : (
           <span aria-hidden="true">
             {vision.quote.split(' ').map((word, wi, arr) => (
               <span key={wi} className="inline-block whitespace-nowrap">
@@ -54,6 +57,7 @@ export default function Vision() {
               </span>
             ))}
           </span>
+          )}
         </h2>
 
         <div className="mt-10 md:mt-14 mx-auto max-w-2xl space-y-3">

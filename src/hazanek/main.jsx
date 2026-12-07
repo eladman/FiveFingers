@@ -4,6 +4,7 @@ import '../index.css'
 import HazanekApp from './HazanekApp.jsx'
 import { captureAttribution } from '../lib/attribution.js'
 import { initConsent } from '../lib/consent.js'
+import { emptyRoot } from '../lib/prerendered.js'
 
 // Keep the campaign's UTM tags before anything can drop the query string.
 captureAttribution()
@@ -14,7 +15,7 @@ initConsent()
 // switch it off, never the page.
 import('../lib/visits.js').then((m) => m.initAnalytics()).catch(() => {})
 
-createRoot(document.getElementById('root')).render(
+createRoot(emptyRoot()).render(
   <StrictMode>
     <HazanekApp />
   </StrictMode>,

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LEAD, STORY, PHOTOS, VISION } from '../../data/aboutData'
+import { GAP } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -166,7 +167,7 @@ export default function AboutStoryV2() {
         >
           {VISION.statement.split(' ').map((w, i) => (
             <span key={i} className="abs-vision-word inline-block overflow-hidden align-bottom" style={{ marginInlineEnd: '0.26em' }}>
-              <span className="inline-block will-change-transform">{w}</span>
+              <span className="inline-block will-change-transform">{w}{GAP}</span>
             </span>
           ))}
         </h2>

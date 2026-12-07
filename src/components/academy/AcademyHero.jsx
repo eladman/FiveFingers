@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react'
 import { hero } from '../../data/academyData'
 import { PrimaryButton } from './shared'
 import Button from '../ui/Button'
+import { SSR } from '../../lib/ssr'
 
 // Academy slideshow set (used when there is no direct background video).
 const IMAGES = [
@@ -17,6 +18,9 @@ const IMAGES = [
 const isDirectVideo = (url) => !!url && /\.(mp4|webm|ogg)(\?|$)/i.test(url)
 
 function SplitText({ children }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return children + ' '
   return (
     <>
       {[...children].map((char, i) => (

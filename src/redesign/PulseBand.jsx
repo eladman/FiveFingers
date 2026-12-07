@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import useCountUp from '../hooks/useCountUp'
+import { SSR, GAP } from '../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,7 +24,7 @@ function MarqueeRow() {
   const content = WORDS.map((w, i) => (
     <span key={i} className="inline-flex items-center">
       <span className="font-ragmarom text-navy whitespace-nowrap" style={{ fontSize: 'clamp(2.6rem, 6vw, 6rem)', lineHeight: 1.1 }}>
-        {w}
+        {w}{GAP}
       </span>
       <span className="mx-[0.6em] w-[0.35em] h-[0.35em] rounded-full bg-navy/30 inline-block shrink-0" aria-hidden="true" />
     </span>
@@ -78,9 +79,12 @@ export default function PulseBand() {
           <div className="flex items-center shrink-0" dir="rtl">
             <MarqueeRow />
           </div>
-          <div className="flex items-center shrink-0" dir="rtl" aria-hidden="true">
-            <MarqueeRow />
-          </div>
+          {/* second copy only closes the loop on screen — not repeated in the prerendered HTML */}
+          {!SSR && (
+            <div className="flex items-center shrink-0" dir="rtl" aria-hidden="true">
+              <MarqueeRow />
+            </div>
+          )}
         </div>
       </div>
 

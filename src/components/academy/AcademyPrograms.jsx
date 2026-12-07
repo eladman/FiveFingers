@@ -3,6 +3,7 @@ import { ChevronLeft, Check, ImageIcon } from 'lucide-react'
 import { programs } from '../../data/academyData'
 import { MuseumSection, MuseumHeading, PrimaryButton } from './shared'
 import useReveal from '../../hooks/useReveal'
+import { SSR } from '../../lib/ssr'
 
 // Signature parallelogram frame (shared with the home Programs section).
 const CLIP_EVEN = 'polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%)'
@@ -72,7 +73,9 @@ export default function AcademyPrograms({ onRegister }) {
           })}
         </div>
 
-        {/* Detail panel */}
+        {/* Detail panel — the selected track. The prerendered HTML lays out all
+            three, so every track's description is in the page for crawlers. */}
+        {(SSR ? programs : [prog]).map((prog) => (
         <div
           role="tabpanel"
           id={`prog-panel-${prog.id}`}
@@ -124,7 +127,7 @@ export default function AcademyPrograms({ onRegister }) {
 
             {/* Right (RTL: left) — signature parallelogram photo + spec sheet */}
             <div className="flex flex-col gap-8">
-              <ProgramFrame even={active % 2 === 0} src={prog.imageSrc} alt={prog.title} />
+              <ProgramFrame even={programs.indexOf(prog) % 2 === 0} src={prog.imageSrc} alt={prog.title} />
               <dl className="border-t border-navy/12">
                 <SpecRow term="משך" value={prog.duration} />
                 <SpecRow term="מיקוד" value={prog.focus} />
@@ -134,6 +137,7 @@ export default function AcademyPrograms({ onRegister }) {
             </div>
           </div>
         </div>
+        ))}
       </div>
     </MuseumSection>
   )

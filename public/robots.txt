@@ -4,4 +4,20 @@ Allow: /
 # Staff-only dashboard (Supabase auth). No reason for it to be indexed.
 Disallow: /dashboard.html
 
+# AI assistants and AI search — welcome. Every public page is served as full
+# HTML, and /llms.txt gives a short guide to the site. Named explicitly so the
+# answer is unambiguous; a named group replaces the * group above, so the
+# dashboard rule is repeated here.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard.html
+
 Sitemap: https://5fingers.org.il/sitemap.xml

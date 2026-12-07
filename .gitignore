@@ -3,6 +3,8 @@ node_modules
 
 # Build output
 dist
+# Server bundle used only by scripts/prerender.mjs during the build
+dist-ssr
 
 # Local env files (keep secrets/webhooks out of git)
 .env

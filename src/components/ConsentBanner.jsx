@@ -11,7 +11,8 @@ import { getConsent, setConsent, CONSENT_OPEN_EVENT } from '../lib/consent'
  * trap focus.
  */
 export default function ConsentBanner() {
-  const [open, setOpen] = useState(() => getConsent() === null)
+  // Never in the prerendered HTML: it is a prompt for a visitor, not page content.
+  const [open, setOpen] = useState(() => !import.meta.env.SSR && getConsent() === null)
   const panelRef = useRef(null)
   const reopenedRef = useRef(false)
 

@@ -5,6 +5,7 @@ import { ArrowDown, MapPin } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import { hero } from '../content'
 import { OutlineLink } from '../shared'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -257,6 +258,8 @@ export default function Hero() {
           style={{ fontSize: 'clamp(5rem, 14vw, 12.5rem)' }}
         >
           {/* the reveal mask: headroom above the tight line box so the letters' tops aren't clipped */}
+          {/* prerendered HTML gets the plain title; the per-character spans are for the entrance */}
+          {SSR ? hero.title : (
           <span aria-hidden="true" className="inline-flex overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.06em]">
             {chars.map((ch, i) => (
               <span key={i} className="hv-char inline-block will-change-transform" style={{ whiteSpace: 'pre' }}>
@@ -264,6 +267,7 @@ export default function Hero() {
               </span>
             ))}
           </span>
+          )}
         </h1>
         <p
           className="hv-in mt-4 md:mt-5 font-heebo font-semibold text-navy leading-snug"

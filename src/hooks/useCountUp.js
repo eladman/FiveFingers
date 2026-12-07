@@ -13,7 +13,8 @@ gsap.registerPlugin(ScrollTrigger)
  * @returns {[number, React.RefObject]} [displayed value, ref to attach]
  */
 export default function useCountUp(target, duration = 2) {
-  const [value, setValue] = useState(0)
+  // The prerendered HTML states the real figure; only the browser counts up to it.
+  const [value, setValue] = useState(import.meta.env.SSR ? target : 0)
   const ref = useRef(null)
 
   useEffect(() => {

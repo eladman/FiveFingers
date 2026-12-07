@@ -262,6 +262,10 @@ export default function ContactModal({ isOpen, onClose, defaultProduct = '', def
     }
   }
 
+  // The closed form is kept out of the prerendered HTML: it would otherwise
+  // repeat on every page, ahead of that page's own content.
+  if (import.meta.env.SSR) return null
+
   return (
     <div
       ref={overlayRef}

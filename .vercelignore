@@ -26,3 +26,6 @@ supabase/
 .claude/
 .agents/
 .gstack/
+
+# Build intermediates. Vercel builds its own; a local copy must never be uploaded.
+dist-ssr/

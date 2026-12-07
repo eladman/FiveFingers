@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '../../components/ui/Button'
 import { hero } from '../../data/teamData'
+import { SSR } from '../../lib/ssr'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,9 @@ const HERO_IMAGE = '/team_hero/_14A9355.webp'
 const META = ['60 מאמנים ואנשי צוות', '3 מסלולי הצטרפות', 'פריסה ארצית']
 
 function Chars({ text }) {
+  // Prerendered HTML gets the plain words; the per-character spans exist only
+  // for the entrance animation.
+  if (SSR) return text + ' '
   return (
     <span aria-hidden="true">
       {[...text].map((ch, i) => (
