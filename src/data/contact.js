@@ -2,7 +2,7 @@
 // Used by the WhatsApp floating button, the contact modal, and the footer
 // so a number/email only ever needs to change in one place.
 
-export const WHATSAPP = '972556855850' // international format (972 = IL)
+export const WHATSAPP = '972552576858' // international format (972 = IL)
 export const EMAIL = 'service@5fingers.org.il'
 
 // Israeli local display: 9725XXXXXXXX → 05X-XXX-XXXX

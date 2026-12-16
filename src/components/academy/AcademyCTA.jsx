@@ -28,8 +28,8 @@ export default function AcademyCTA({ onRegister }) {
           </div>
 
           <div className="cta-animate mt-14 pt-10 border-t border-navy/12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
-            <ContactRow icon={MessageCircle} label="וואטסאפ" value="055-685-5850" href="https://wa.me/972556855850" />
-            <ContactRow icon={Phone} label="טלפון" value="055-685-5850" href="tel:0556855850" />
+            <ContactRow icon={MessageCircle} label="וואטסאפ" value="055-257-6858" href="https://wa.me/972552576858" />
+            <ContactRow icon={Phone} label="טלפון" value="055-257-6858" href="tel:0552576858" />
             <ContactRow icon={Mail} label="מייל" value="service@5fingers.org.il" href="mailto:service@5fingers.org.il" />
           </div>
         </div>

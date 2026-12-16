@@ -40,8 +40,8 @@ export default function LiabahCTA({ onRegister }) {
 
         {/* Contacts */}
         <div className="cta-animate grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 max-w-2xl mx-auto">
-          <ContactCard icon={MessageCircle} label="וואטסאפ" value="055-685-5850" href="https://wa.me/972556855850" />
-          <ContactCard icon={Phone} label="טלפון" value="055-685-5850" href="tel:0556855850" />
+          <ContactCard icon={MessageCircle} label="וואטסאפ" value="055-257-6858" href="https://wa.me/972552576858" />
+          <ContactCard icon={Phone} label="טלפון" value="055-257-6858" href="tel:0552576858" />
           <ContactCard icon={Mail} label="מייל" value="service@5fingers.org.il" href="mailto:service@5fingers.org.il" />
         </div>
       </div>
