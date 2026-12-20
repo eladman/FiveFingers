@@ -57,7 +57,7 @@ export default function Place() {
   return (
     <section ref={ref} id="place" dir="rtl" aria-labelledby="place-title" className="relative w-full overflow-hidden bg-wheat scroll-mt-16">
       <div className={`${WRAP} py-24 md:py-36`}>
-        <Title id="place-title" title={place.title} size="md" className="max-w-4xl" />
+        <Title id="place-title" title={place.title} size="md" accent className="max-w-4xl" />
 
         <figure className="rv mt-12 md:mt-16" style={{ perspective: '1600px' }}>
           <div ref={tiltRef} className="relative will-change-transform" style={{ transformStyle: 'preserve-3d' }}>

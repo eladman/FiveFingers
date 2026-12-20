@@ -17,18 +17,17 @@ export const GUY = {
 
 const wa = (text) => `https://wa.me/${GUY.whatsapp}?text=${encodeURIComponent(text)}`
 
-/**
- * JGive donation page. Every "donate" button on the page uses it. If it is
- * ever emptied, the buttons fall back to a WhatsApp chat with גיא.
- */
-const JGIVE_URL = 'https://www.jgive.com/new/he/ils/donation-targets/176319'
+// Donations and help go to אבי הרוש, Reef's father, by email.
+export const AVI = {
+  name: 'אבי הרוש',
+  email: 'avi@reefway.org.il',
+}
 
 export const LINKS = {
   whatsapp: wa('היי גיא, הגעתי מהעמוד של דרך ריף ואשמח לדבר.'),
   group: wa('היי גיא, יש לנו קבוצה ונשמח לבנות יחד יום בדרך ריף.'),
   partner: wa('היי גיא, נשמח לשמוע איך אפשר להיות שותפים לדרך ריף.'),
-  donate: JGIVE_URL || wa('היי גיא, אשמח לתרום לדרך ריף.'),
-  donateIsJgive: Boolean(JGIVE_URL),
+  donate: `mailto:${AVI.email}?subject=${encodeURIComponent('תרומה ועזרה לדרך ריף')}`,
   phone: `tel:+${GUY.whatsapp}`,
   email: `mailto:${GUY.email}?subject=${encodeURIComponent('דרך ריף')}`,
   instagram: 'https://www.instagram.com/reefs_way/',
@@ -61,6 +60,7 @@ export const story = {
   kicker: 'הסיפור של ריף',
   title: 'ריף הרוש ז"ל',
   paragraphs: [
+    'בנם של סיגל ואבי. נולד ביום כ״ט בתמוז תשס״ג (29/07/2003) בקיבוץ רמת דוד. הילד הצעיר במשפחה. אח של זואי.',
     'ריף הרוש ז"ל גדל בקיבוץ רמת דוד והתחנך בבית הספר עמק המערבי ביפעת, בעמק יזרעאל.',
     'לאורך חייו התנדב במד"א, התאמן במשך שנתיים בחמש אצבעות והמשיך לשנת מכינה במסגרת התנועה.',
     'בהמשך התגייס ליחידת אגוז, ולאחר שמונה חודשי שירות נפל בקרב בח\'אן יונס.',
@@ -79,10 +79,11 @@ export const story = {
 // ── 03 למה דרך ריף? ─────────────────────────────────────────────────────────
 export const why = {
   kicker: 'למה דרך ריף?',
-  title: 'תקווה היא רק ההתחלה.',
+  // the intro: the name on the right, then the hope line leading the copy on the left
+  title: ['דרך ריף –', 'מרכז מנהיגות יזרעאלי'],
+  subtitle: 'תקווה היא רק ההתחלה.',
   paragraphs: [
-    'אנחנו מאמינים שתקווה היא לא משהו שנשאר באוויר. היא צריכה להפוך למשהו שעושים.',
-    'דרך ריף נולדה מתוך הרצון לקחת את הערכים, האנרגיה והדרך שאפיינו את ריף — ולהפוך אותם למקום שמפתח את הדור הבא.',
+    'דרך ריף נבנתה בעמק יזרעאל, העמק היפה בו נולד וגדל ריף — מתוך שאיפה להמשיך את דרכו של ריף הרוש ז"ל ולהנציח את הערכים, האנרגיה והדרך שאפיינו אותו.',
     'מקום שמחבר בין גוף, נפש, ערכים, מנהיגות ועשייה. מקום שבו צעירות וצעירים לא רק מדברים על שינוי. הם לומדים לעשות אותו.',
   ],
   statement: ['להפוך את התקווה', 'לפעולה.'],
@@ -116,11 +117,11 @@ export const values = {
   title: 'איזה אנשים אנחנו רוצים לגדל?',
   // `sub` is an optional gloss shown under the value's name
   items: [
-    { name: 'מסוגלות' },
+    { name: 'מסוגלות', sub: 'אמונה עצמית' },
     { name: 'גריט', sub: 'רעב + התמדה' },
-    { name: 'אחריות' },
-    { name: 'שייכות' },
-    { name: 'השפעה' },
+    { name: 'אחריות', sub: 'אקטיביות ויוזמה' },
+    { name: 'שייכות', sub: 'לצוות, למדינה' },
+    { name: 'השפעה', sub: 'על עצמי והחברה' },
   ],
   text: 'המטרה היא לייצר דור צעיר שאכפת לו, שמאמין ביכולת שלו להשפיע — ויודע לתרגם את האמונה הזאת למעשה.',
 }
@@ -128,7 +129,7 @@ export const values = {
 // ── 06 המקום ────────────────────────────────────────────────────────────────
 export const place = {
   kicker: 'המקום',
-  title: 'מרחב שנבנה בשביל אנשים לעשות בו דברים גדולים.',
+  title: ['מרחב שנבנה כדי להטמיע את הערכים באנשים.', 'עשייה מפנימה ערכים.'],
   image: `${IMG}/render.webp`,
   imageAlt: RENDER_ALT,
   tourLabel: 'סיור במקום',
@@ -339,7 +340,8 @@ export const donate = {
     'הקמת דרך ריף היא משימה משותפת.',
     'כל תרומה עוזרת להפוך את החזון למקום אמיתי — מקום שימשיך את הדרך של ריף וייתן לדור הבא הזדמנות לגדול, להוביל ולהשפיע.',
   ],
-  cta: 'לתרומה לדרך ריף',
+  // donations go by email to אבי הרוש (AVI)
+  mailLine: 'לתרומה ועזרה ניתן לשלוח מייל לאבי הרוש:',
 }
 
 // ── 16 צור קשר ──────────────────────────────────────────────────────────────

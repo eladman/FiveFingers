@@ -38,6 +38,7 @@ export default function Why() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24">
           <Title id="why-title" title={why.title} />
           <div className="space-y-5 max-w-xl lg:pt-4">
+            <Title as="h3" size="md" title={why.subtitle} className="mb-7 md:mb-9" />
             {why.paragraphs.map((p, i) => (
               <Para key={i} lead={i === 0}>{p}</Para>
             ))}

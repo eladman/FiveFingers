@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { ArrowLeft, HeartHandshake } from 'lucide-react'
+import { ArrowLeft, Mail } from 'lucide-react'
 import Button from '../../components/ui/Button'
-import { LINKS, donate, partner } from '../content'
+import { AVI, LINKS, donate, partner } from '../content'
 import { Title, WRAP, reducedMotion, useSectionMotion } from '../shared'
 
 /**
@@ -110,9 +110,12 @@ function Donate() {
               </p>
             ))}
           </div>
-          <div className="rv mt-8">
-            <Button href={LINKS.donate} target="_blank" rel="noopener noreferrer" icon={HeartHandshake}>
-              {donate.cta}
+          <p className="rv mt-6 font-heebo font-semibold text-navy" style={{ fontSize: 'clamp(1rem, 1.15vw, 1.15rem)' }}>
+            {donate.mailLine}
+          </p>
+          <div className="rv mt-4">
+            <Button href={LINKS.donate} icon={Mail}>
+              <span dir="ltr">{AVI.email}</span>
             </Button>
           </div>
         </div>

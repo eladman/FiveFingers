@@ -47,7 +47,7 @@ export default function Values() {
               <li
                 key={name}
                 className="relative h-[68px] md:flex md:h-full md:flex-1 md:items-end"
-                style={{ '--h': `${p.h}%`, '--w': `${54 + i * 11.5}%` }}
+                style={{ '--h': `${p.h}%`, '--w': `${64 + i * 9}%` }}
               >
                 <div
                   className="vl-pillar rf-crop relative flex h-full w-[var(--w)] items-center rounded-2xl px-5 md:h-[var(--h)] md:w-full md:items-start md:rounded-b-lg md:rounded-t-[1.6rem] md:px-6 md:py-6 lg:px-7 lg:py-7"
@@ -58,7 +58,7 @@ export default function Values() {
                       {name}
                     </span>
                     {sub && (
-                      <span className="font-heebo font-semibold text-navy-deep/75 leading-tight text-[0.9rem] md:text-base lg:text-lg">
+                      <span className="whitespace-nowrap font-heebo font-semibold text-navy-deep/75 leading-tight text-[0.9rem] md:text-base lg:text-lg">
                         {sub}
                       </span>
                     )}
