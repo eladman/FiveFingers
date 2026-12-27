@@ -273,6 +273,13 @@ const PAGE_NODES = {
     ]),
   ],
 
+  'hazanek-team': () => [
+    breadcrumbs([
+      { name: hazanek.hero.title, path: '/hazanek' },
+      { name: 'גיוס מדריכים ומדריכות להזנק', path: '/hazanek-team' },
+    ]),
+  ],
+
   coaches: ({ description }) => [
     course({
       path: '/coaches-course',

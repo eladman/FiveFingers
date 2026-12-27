@@ -155,6 +155,7 @@ for (const entry of ROSTER) {
 // vercel.json rewrite. They get their content and structured data in place.
 const STANDALONE = [
   { key: 'hazanek', path: '/hazanek', file: 'hazanek.html', render: app.renderHazanek },
+  { key: 'hazanek-team', path: '/hazanek-team', file: 'hazanek-team.html', render: app.renderHazanekTeam },
   { key: 'reef', path: '/reef', file: 'reef.html', render: app.renderReef },
   { key: 'coaches', path: '/coaches-course', file: 'coaches-course.html', render: app.renderCoaches },
 ]

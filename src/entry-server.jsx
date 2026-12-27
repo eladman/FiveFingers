@@ -13,6 +13,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import App from './App.jsx'
 import HazanekApp from './hazanek/HazanekApp.jsx'
+import HazanekTeamApp from './hazanek-team/HazanekTeamApp.jsx'
 import ReefApp from './reef/ReefApp.jsx'
 import CoachesCourseApp from './coaches/CoachesCourseApp.jsx'
 import { setServerPath } from './lib/router.js'
@@ -24,6 +25,7 @@ export function renderMain(path) {
 }
 
 export const renderHazanek = () => renderToStaticMarkup(<HazanekApp />)
+export const renderHazanekTeam = () => renderToStaticMarkup(<HazanekTeamApp />)
 export const renderReef = () => renderToStaticMarkup(<ReefApp />)
 export const renderCoaches = () => renderToStaticMarkup(<CoachesCourseApp />)
 

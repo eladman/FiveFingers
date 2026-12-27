@@ -96,7 +96,7 @@ export function navigate(to, { replace = false } = {}) {
 }
 
 /** Paths served by separate HTML entries (hazanek.html, lectures.html, …). */
-const STANDALONE_PREFIXES = ['/hazanek', '/reef', '/lectures', '/coaches-course', '/f/']
+const STANDALONE_PREFIXES = ['/hazanek', '/hazanek-team', '/reef', '/lectures', '/coaches-course', '/f/']
 export function isStandalonePage(pathname) {
   const p = normalizePath(pathname)
   return STANDALONE_PREFIXES.some((s) => (s.endsWith('/') ? p.startsWith(s) : p === s || p.startsWith(s + '/')))

@@ -27,6 +27,11 @@
       "permanent": true
     },
     {
+      "source": "/hazanek-team/",
+      "destination": "/hazanek-team",
+      "permanent": true
+    },
+    {
       "source": "/reef/",
       "destination": "/reef",
       "permanent": true
@@ -1153,6 +1158,10 @@
     {
       "source": "/hazanek",
       "destination": "/hazanek.html"
+    },
+    {
+      "source": "/hazanek-team",
+      "destination": "/hazanek-team.html"
     },
     {
       "source": "/reef",

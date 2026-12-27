@@ -42,6 +42,7 @@ function rewrite(req, _res, next) {
   else if (/^\/lectures\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/lectures\/?/, '/lectures.html')
   else if (/^\/coaches-course\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/coaches-course\/?/, '/coaches-course.html')
   else if (/^\/hazanek\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/hazanek\/?/, '/hazanek.html')
+  else if (/^\/hazanek-team\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/hazanek-team\/?/, '/hazanek-team.html')
   else if (/^\/reef\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/reef\/?/, '/reef.html')
   else if (/^\/newslaterprep\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/newslaterprep\/?/, '/newsletter-prep.html')
   next()
@@ -67,6 +68,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         lectures: resolve(__dirname, 'lectures.html'),
         coaches: resolve(__dirname, 'coaches-course.html'),
         hazanek: resolve(__dirname, 'hazanek.html'),
+        hazanekTeam: resolve(__dirname, 'hazanek-team.html'),
         reef: resolve(__dirname, 'reef.html'),
         newsletterPrep: resolve(__dirname, 'newsletter-prep.html'),
       },
