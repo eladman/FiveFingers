@@ -4,7 +4,7 @@ import useReveal from '../hooks/useReveal'
 import { GlowField, SelectField, SubmitButton } from '../components/contactFields'
 import { getAttribution, getAttributionJson, newLeadId } from '../lib/attribution'
 import { trackEvent } from '../lib/consent'
-import { register, PRODUCT_TYPE, TAL } from './content'
+import { register, PRODUCT_TYPE, CONTACT } from './content'
 
 const INITIAL = { name: '', phone: '', age: '', military: '', experience: '', availability: '' }
 const L = register.labels
@@ -117,7 +117,7 @@ export default function Register() {
               {status === 'error' && (
                 <p role="alert" className="text-sm leading-relaxed text-[#b42318]">
                   {register.error}{' '}
-                  <a href={TAL.href} dir="ltr" className="font-bold underline underline-offset-4">{TAL.phone}</a>
+                  <a href={CONTACT.href} dir="ltr" className="font-bold underline underline-offset-4">{CONTACT.phone}</a>
                 </p>
               )}
               <p className="text-xs text-navy/65 leading-relaxed">
@@ -129,9 +129,9 @@ export default function Register() {
         )}
         <p className="rv mt-8 pt-6 border-t border-navy/15 flex flex-wrap items-center gap-x-3 gap-y-1 font-heebo text-navy/75">
           {register.directLabel}
-          <a href={TAL.href} className="inline-flex items-center gap-2 py-2 font-extrabold text-xl text-navy underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange">
+          <a href={CONTACT.href} className="inline-flex items-center gap-2 py-2 font-extrabold text-xl text-navy underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange">
             <Phone size={18} className="text-orange-ink" aria-hidden="true" />
-            <span dir="ltr">{TAL.phone}</span>
+            <span dir="ltr">{CONTACT.phone}</span>
           </a>
         </p>
       </div>

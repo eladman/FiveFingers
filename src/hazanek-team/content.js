@@ -6,7 +6,7 @@
 // value is accepted by the webhook and then silently dropped.
 export const PRODUCT_TYPE = 'הדרכה בהזנק'
 
-export const TAL = { name: 'טל ליבשטיין', phone: '050-205-0242', href: 'tel:+972502050242' }
+export const CONTACT = { name: 'רועי ברוק', phone: '052-802-0303', href: 'tel:+972528020303' }
 
 export const hero = {
   title: ['השירות נגמר.', 'השליחות ממשיכה.'],
@@ -51,11 +51,11 @@ export const role = {
 
 export const register = {
   title: 'הצטרפו לצוות',
-  text: 'ההכשרה מתחילה ב־24 בינואר. השאירו פרטים, וטל ליבשטיין יחזור אליכם לשיחה.',
+  text: 'ההכשרה מתחילה ב־24 בינואר. השאירו פרטים, ורועי ברוק יחזור אליכם לשיחה.',
   submit: 'השאירו פרטים לשיחה',
-  directLabel: 'לשיחה ישירה עם טל ליבשטיין:',
-  success: 'תודה, קיבלנו את הפרטים. טל ליבשטיין יחזור אליכם בהקדם.',
-  error: 'השליחה לא הצליחה. נסו שוב, או התקשרו לטל:',
+  directLabel: 'לשיחה ישירה עם רועי ברוק:',
+  success: 'תודה, קיבלנו את הפרטים. רועי ברוק יחזור אליכם בהקדם.',
+  error: 'השליחה לא הצליחה. נסו שוב, או התקשרו לרועי:',
   labels: {
     name: 'שם מלא',
     phone: 'טלפון',
