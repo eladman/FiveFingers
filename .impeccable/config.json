@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/coaches/coaches.css"
+        ],
+        "createdAt": "2026-11-09T10:39:47.535Z",
+        "reason": "user confirmed: keep the ported coaches-course page pixel-identical to the original 5coach-course.com design"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-11T14:21:22.306Z",
+        "reason": "DESIGN.MD §2 lists Inter as the site's label/UI font (font-inter utility); pre-existing design-system choice"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-11T14:21:22.318Z",
+        "reason": "src/index.css L275 is the accessibility widget's 'readable font' mode (.a11y-readable-font), an intentional a11y override"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-11-11T14:21:22.329Z",
+        "reason": "src/index.css L332 is the accessibility widget's 'highlight headings' mode (.a11y-highlight-headings), an intentional a11y aid, not a card accent"
+      }
+    ]
+  }
+}

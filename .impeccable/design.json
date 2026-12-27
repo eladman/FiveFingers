@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T09:26:03.731946+00:00",
+  "title": "Design System: Five Fingers",
+  "note": "Main-site tokens are documented in DESIGN.MD sections 1-11 (not mirrored here). Entries under the 'reef' key / prefixed 'Reef' cover the /reef sub-surface only (DESIGN.MD section 12).",
+  "extensions": {
+    "reef": {
+      "colorMeta": {
+        "wheat": {
+          "value": "#f6f1e6",
+          "role": "neutral",
+          "displayName": "Wheat",
+          "purpose": "Warm field ground; chapter menu; scrollbar track."
+        },
+        "white": {
+          "value": "#ffffff",
+          "role": "neutral",
+          "displayName": "White",
+          "purpose": "Quiet ground (Story, Why, Day, Valley, Partners, Contact)."
+        },
+        "valley": {
+          "value": "#2f5d46",
+          "role": "tertiary",
+          "displayName": "Field Green",
+          "purpose": "Values ground; scrollbar thumb; chosen audience dot."
+        },
+        "horizon": {
+          "value": "#f1e4cb",
+          "role": "neutral",
+          "displayName": "Morning Horizon",
+          "purpose": "Hero ground; scene horizon."
+        },
+        "day-warm": {
+          "value": "#f6ead2",
+          "role": "neutral",
+          "displayName": "Afternoon Cream",
+          "purpose": "Day section ground at the end of its scroll warm-up."
+        },
+        "navy": {
+          "value": "#0d1b4b",
+          "role": "secondary",
+          "displayName": "Navy Ink",
+          "purpose": "All text on light grounds; Offer panel."
+        },
+        "navy-deep": {
+          "value": "#081028",
+          "role": "secondary",
+          "displayName": "Navy Deep",
+          "purpose": "Partner band; scrims; furrow stripe ink."
+        },
+        "orange": {
+          "value": "#ff8714",
+          "role": "primary",
+          "displayName": "The Way",
+          "purpose": "Path strokes, CTAs, active stops/pins, fifth value pillar."
+        },
+        "orange-ink": {
+          "value": "var(--orange-ink)",
+          "role": "primary",
+          "displayName": "Orange Ink",
+          "purpose": "Orange as text on light grounds: one turning phrase only."
+        }
+      },
+      "plotPalette": {
+        "ripe-wheat": "#d9b86b",
+        "young-green": "#a9bf7c",
+        "dry-ochre": "#dcc39c",
+        "plowed-soil": "#b98f63",
+        "sage": "#c9d3a3",
+        "pale-green": "#e9f0e8",
+        "apricot": "#ffb46b",
+        "sown-apricot": "#ffd9b0"
+      },
+      "sceneSky": {
+        "sky-top": "#9fbfd4",
+        "haze": "#93a9bd",
+        "horizon": "#f1e4cb"
+      },
+      "typographyMeta": {
+        "display": {
+          "fontFamily": "RagMarom, sans-serif",
+          "purpose": "All headings, legends, names. Title sizes xl clamp(3rem,7.4vw,7rem), lg clamp(2.6rem,5.2vw,5.25rem), md clamp(2.2rem,3.9vw,3.9rem); leading 0.96; tracking -0.015em."
+        },
+        "hero": {
+          "fontFamily": "RagMarom, sans-serif",
+          "fontSize": "clamp(5rem, 14vw, 12.5rem)",
+          "lineHeight": 0.82,
+          "letterSpacing": "-0.02em"
+        },
+        "title-long": {
+          "fontFamily": "RagMarom, sans-serif",
+          "fontSize": "clamp(2.3rem, 4vw, 4.25rem)",
+          "lineHeight": 1,
+          "letterSpacing": "-0.02em"
+        },
+        "body": {
+          "fontFamily": "Heebo, sans-serif",
+          "fontSize": "clamp(1.02rem, 1.15vw, 1.15rem)",
+          "purpose": "Body on light grounds at navy 75%."
+        },
+        "lead": {
+          "fontFamily": "Heebo, sans-serif",
+          "fontSize": "clamp(1.15rem, 1.5vw, 1.4rem)",
+          "fontWeight": 500
+        },
+        "clock": {
+          "fontFamily": "JetBrains Mono, monospace",
+          "purpose": "Clock times only (Day), tabular-nums, LTR."
+        }
+      },
+      "materials": [
+        {
+          "name": "furrowed-plot",
+          "value": "background-color: var(--plot); background-image: repeating-linear-gradient(var(--ang, 0deg), rgba(8,16,40,0.07) 0 2px, transparent 2px 11px)",
+          "purpose": "Field plots: What rows, Values pillars, Offer sown rows."
+        },
+        {
+          "name": "furrow-screen",
+          "value": "repeating-linear-gradient(-58deg, currentColor 0 1px, transparent 1px 14px); color #fff; opacity 0.06",
+          "purpose": "Texture on the navy Offer panel."
+        }
+      ],
+      "shadows": [
+        {
+          "name": "pin-halo",
+          "value": "0 6px 18px rgba(0,0,30,0.28), 0 0 0 5px rgba(255,255,255,0.28)",
+          "purpose": "Place rendering pins only."
+        }
+      ],
+      "motion": [
+        {
+          "name": "ease-brand",
+          "value": "var(--ease-brand)",
+          "purpose": "State transitions."
+        },
+        {
+          "name": "line-rise",
+          "value": "yPercent 104 -> 0, 1.15s, expo.out, stagger 0.1",
+          "purpose": "Title lines out of their masks."
+        },
+        {
+          "name": "block-rise",
+          "value": "y 34 -> 0, opacity 0 -> 1, 1.1s, expo.out",
+          "purpose": "Blocks entering."
+        },
+        {
+          "name": "quiet-fade",
+          "value": "opacity 0 -> 1, 1.8s, power1.out, stagger 0.22",
+          "purpose": "The quiet register; Story uses 2s fades only."
+        },
+        {
+          "name": "sow",
+          "value": "clip-path inset(0 0 0 100%) -> inset(0), 600-650ms cubic-bezier(0.7,0,0.2,1)",
+          "purpose": "Plot fill sweeping in from the reading edge."
+        },
+        {
+          "name": "tour-camera",
+          "value": "transform 1150ms cubic-bezier(0.7,0,0.15,1)",
+          "purpose": "Place zoom."
+        },
+        {
+          "name": "path-draw",
+          "value": "stroke-dashoffset 1 -> 0 (pathLength 1)",
+          "purpose": "Every way stroke; drawn by reveal or scrub."
+        }
+      ],
+      "breakpoints": [
+        {
+          "name": "lite-scene",
+          "value": "max-width: 767px or pointer: coarse"
+        },
+        {
+          "name": "topbar-links",
+          "value": "1024px (below: chapter menu dialog)"
+        },
+        {
+          "name": "way-rail",
+          "value": "1360px"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Reef — Primary Button",
+      "surface": "reef",
+      "kind": "button",
+      "description": "The site's orange CTA pill (Button variant primary, .btn-cta).",
+      "html": "<a class=\"ds-reef-btn\" href=\"#\">להכיר את דרך ריף</a>",
+      "css": ".ds-reef-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 32px;font-family:Heebo,sans-serif;font-weight:700;color:#fff;background:linear-gradient(180deg,#ffa347,#e56f00);box-shadow:0 8px 22px rgba(255,135,20,0.38),inset 0 1px 0 rgba(255,255,255,0.4);text-decoration:none;transition:transform 240ms cubic-bezier(0.25,0.46,0.45,0.94)}.ds-reef-btn:hover{transform:translateY(-2px)}.ds-reef-btn:focus-visible{outline:2px solid #0d1b4b;outline-offset:2px}"
+    },
+    {
+      "name": "Reef — Outline Pill",
+      "surface": "reef",
+      "kind": "button",
+      "description": "Secondary action on light grounds.",
+      "html": "<a class=\"ds-reef-outline\" href=\"#\">להיות שותפים לדרך</a>",
+      "css": ".ds-reef-outline{display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(13,27,75,0.25);background:rgba(255,255,255,0.6);padding:14px 32px;font-family:Heebo,sans-serif;font-weight:700;color:#0d1b4b;text-decoration:none;transition:background-color 300ms,color 300ms,border-color 300ms}.ds-reef-outline:hover{background:#0d1b4b;border-color:#0d1b4b;color:#fff}.ds-reef-outline:focus-visible{outline:2px solid #0d1b4b;outline-offset:2px}"
+    },
+    {
+      "name": "Reef — Sown Plot Row",
+      "surface": "reef",
+      "kind": "custom",
+      "description": "Offer row; choosing it sows a furrowed plot from the reading edge.",
+      "html": "<button class=\"ds-reef-row\" aria-pressed=\"false\" dir=\"rtl\"><span class=\"ds-reef-sow\"></span><span class=\"ds-reef-row-t\">יום גיבוש</span></button>",
+      "css": ".ds-reef-row{position:relative;overflow:hidden;width:100%;text-align:right;padding:20px 12px;border:0;border-bottom:1px solid rgba(13,27,75,0.2);background:none;cursor:pointer}.ds-reef-row-t{position:relative;font-family:Heebo,sans-serif;font-weight:800;font-size:1.3rem;color:#0d1b4b}.ds-reef-sow{position:absolute;inset:0;background-color:#ffd9b0;background-image:repeating-linear-gradient(35deg,rgba(8,16,40,0.07) 0 2px,transparent 2px 11px);clip-path:inset(0 0 0 100%);transition:clip-path 600ms cubic-bezier(0.7,0,0.2,1)}.ds-reef-row:hover .ds-reef-sow{clip-path:inset(0 0 0 94%)}.ds-reef-row[aria-pressed=true] .ds-reef-sow,.ds-reef-row:active .ds-reef-sow{clip-path:inset(0)}.ds-reef-row:focus-visible{outline:2px solid #0d1b4b;outline-offset:2px}"
+    },
+    {
+      "name": "Reef — Path Rule",
+      "surface": "reef",
+      "kind": "custom",
+      "description": "The way: a short winding orange stroke replacing the straight accent bar.",
+      "html": "<svg class=\"ds-reef-path\" viewBox=\"0 0 96 20\" width=\"96\" height=\"20\" fill=\"none\"><path pathLength=\"1\" d=\"M94 14 C 80 2, 68 2, 56 10 S 34 20, 22 10 S 8 4, 2 8\" stroke=\"#ff8714\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "css": ".ds-reef-path path{stroke-dasharray:1;stroke-dashoffset:1;animation:dsReefDraw 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.35s forwards}@keyframes dsReefDraw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-reef-path path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Reef — Rendering Pin",
+      "surface": "reef",
+      "kind": "custom",
+      "description": "Place tour pin; orange when its space is active.",
+      "html": "<button class=\"ds-reef-pin\" aria-pressed=\"false\">3</button>",
+      "css": ".ds-reef-pin{width:30px;height:30px;border-radius:999px;border:0;display:grid;place-items:center;background:#fff;color:#0d1b4b;font-family:Heebo,sans-serif;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,30,0.28),0 0 0 5px rgba(255,255,255,0.28);transition:all 240ms cubic-bezier(0.25,0.46,0.45,0.94);cursor:pointer}.ds-reef-pin:hover{transform:scale(1.12)}.ds-reef-pin[aria-pressed=true]{background:#ff8714;color:#081028;transform:scale(1.12)}.ds-reef-pin:focus-visible{outline:3px solid #0d1b4b;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "reef": {
+      "northStar": "The way across the valley",
+      "overview": "/reef is a journey along one orange winding path across the Jezreel Valley seen from the air. Grounds are wheat, field green, white and morning horizon; field plots with furrow stripes are the texture. Navy is ink; orange is the way, the actions and one turning phrase.",
+      "rules": [
+        {
+          "name": "The Way Rule",
+          "body": "One orange winding path carries the page: hero, turning-phrase underline, section bridges, chapter rail.",
+          "section": "colors"
+        },
+        {
+          "name": "The One Turning Phrase Rule",
+          "body": "At most one orange (orange-ink on light) phrase per statement, at its turn.",
+          "section": "colors"
+        },
+        {
+          "name": "The Clock-Only Mono Rule",
+          "body": "Monospace only for clock times.",
+          "section": "typography"
+        },
+        {
+          "name": "The No-Card Rule",
+          "body": "Grounds, hairline rows and plots; no cards or icon tiles.",
+          "section": "elevation"
+        },
+        {
+          "name": "The Way Draws Itself Rule",
+          "body": "Path strokes draw by reveal or scroll; under reduced motion they are simply present.",
+          "section": "elevation"
+        }
+      ],
+      "dos": [
+        "Take copy verbatim from src/reef/content.js.",
+        "Render a complete page under reduced motion and without WebGL.",
+        "Keep kickers in navigation and legends only."
+      ],
+      "donts": [
+        "No eyebrows/kickers above titles.",
+        "No cards, icon tiles or hard shadows.",
+        "No orange text on light grounds except orange-ink.",
+        "No mono outside clock times."
+      ]
+    }
+  }
+}

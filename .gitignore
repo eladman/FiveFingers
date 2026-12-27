@@ -24,3 +24,7 @@ public/_originals/
 
 # Local snapshot of the old WordPress site, taken before the migration.
 old-site-archive/
+
+# Local tooling output
+.impeccable/review/
+supabase/.temp/
