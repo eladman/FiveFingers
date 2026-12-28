@@ -7,7 +7,7 @@ import useReveal from '../hooks/useReveal'
 import Footer from '../hazanek/sections/Footer'
 import { goToRegister, Ltr } from '../hazanek/shared'
 import Register from './Register'
-import { hero, why, who, role } from './content'
+import { hero, why, who, role, partners } from './content'
 
 const WRAP = 'max-w-screen-xl mx-auto px-5 sm:px-8 md:px-12'
 
@@ -22,6 +22,7 @@ export default function HazanekTeamApp() {
         <Who />
         <Role />
         <Register />
+        <Partners />
       </main>
       <Footer />
       <StickyCta />
@@ -183,6 +184,29 @@ function Role() {
           </div>
         </dl>
       </div>
+    </section>
+  )
+}
+
+/** One row on desktop; on phones it wraps 4 + 3, keeping the partners' order. */
+function Partners() {
+  return (
+    <section dir="rtl" aria-label={partners.label} className="bg-white">
+      <ul className={`${WRAP} py-10 md:py-14 flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-y-8 [--logo-h:5.25rem] sm:[--logo-h:6.5rem] lg:[--logo-h:7.5rem]`}>
+        {partners.logos.map(({ name, src, width, scale }) => (
+          <li key={name} className="w-1/4 lg:w-auto px-1.5 lg:px-0 flex justify-center">
+            <img
+              src={src}
+              alt={name}
+              width={width}
+              height="320"
+              loading="lazy"
+              className="w-auto max-w-full object-contain"
+              style={{ height: `calc(var(--logo-h) * ${scale})` }}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

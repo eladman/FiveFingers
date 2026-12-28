@@ -67,3 +67,19 @@ export const register = {
   image: '/hazanek-team/run-sunset.webp',
   imageAlt: 'צעירות וצעירים רצים יחד בשטח לאור שקיעה',
 }
+
+// Order (right to left) and relative sizes follow the partners' own layout
+// sheet, 1.png in their logo folder. `scale` is each logo's height against the
+// tallest one. Several files have see-through white areas: white background only.
+export const partners = {
+  label: 'שותפים',
+  logos: [
+    { name: 'קרן הדור הבא', src: '/hazanek-team/partners/next-generation-fund.webp', width: 372, scale: 0.87 },
+    { name: 'צבא ההגנה לישראל', src: '/hazanek-team/partners/idf.webp', width: 346, scale: 0.9 },
+    { name: 'משרד הביטחון, אגף ביטחוני־חברתי', src: '/hazanek-team/partners/defense-ministry.webp', width: 253, scale: 1 },
+    { name: 'אגף כוח האדם, צה״ל', src: '/hazanek-team/partners/idf-manpower.webp', width: 320, scale: 0.81 },
+    { name: 'משרד החינוך', src: '/hazanek-team/partners/education-ministry.webp', width: 215, scale: 0.95 },
+    { name: 'מינהל חברה ונוער, משרד החינוך', src: '/hazanek-team/partners/youth-administration.webp', width: 317, scale: 0.85 },
+    { name: 'מכינות ההזנק', src: '/hazanek-team/partners/hazanek-prep.webp', width: 340, scale: 0.8 },
+  ],
+}
