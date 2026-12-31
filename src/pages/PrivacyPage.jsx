@@ -1,8 +1,14 @@
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../data/contact'
+import { APP_PRIVACY_HE, APP_PRIVACY_EN } from '../data/appPrivacy'
 import { openConsentSettings } from '../lib/consent'
+import AppPrivacy from '../components/AppPrivacy'
 
 /**
  * מדיניות פרטיות — /privacy, linked from every footer and from the consent banner.
+ *
+ * Two parts: the website (this file) and the app (src/data/appPrivacy.js, in
+ * Hebrew at #app and English at #app-en). Keep those ids: the app stores and
+ * Garmin link to them.
  *
  * Written to describe what the site ACTUALLY does today (forms → Make.com →
  * Supabase, the cookieless page-view counter, and GTM / Meta Pixel behind the
@@ -12,15 +18,15 @@ import { openConsentSettings } from '../lib/consent'
  *
  * DRAFT FOR LEGAL REVIEW: wording here was prepared without a lawyer. Before
  * relying on it, have someone with Israeli privacy-law knowledge (חוק הגנת
- * הפרטיות, incl. תיקון 13) review it, and fill in the registered entity's
- * legal name + number in OWNER below.
+ * הפרטיות, incl. תיקון 13) review it.
  */
 const OWNER = {
-  name: 'תנועת חמש אצבעות',
-  // e.g. 'ע"ר 58-000000-0' — the registered association / company number.
-  registration: '',
+  // The registered company. "תנועת חמש אצבעות" is the name it goes by, not a separate body.
+  name: 'חמש אצבעות בע"מ',
+  registration: 'ח.פ. 515785467',
+  knownAs: 'תנועת חמש אצבעות',
 }
-const LAST_UPDATED = 'אוקטובר 2026'
+const LAST_UPDATED = 'דצמבר 2026'
 
 const FORM_DATA = [
   'בכל פנייה: שם מלא, טלפון, כתובת דוא"ל ותחום העניין שבחרתם.',
@@ -88,15 +94,18 @@ export default function PrivacyPage() {
         <p className="ds-eyebrow text-orange-ink mb-4">פרטיות</p>
         <h1 className="font-heebo font-extrabold text-navy text-4xl md:text-5xl leading-tight">מדיניות פרטיות</h1>
         <p className="mt-6 text-navy/80 text-lg leading-relaxed">
-          בעמוד הזה מוסבר איזה מידע אנחנו אוספים באתר 5fingers.org.il, למה, עם מי אנחנו משתפים אותו, ואילו
-          זכויות יש לכם/ן לגביו.
+          בעמוד הזה מוסבר איזה מידע אנחנו אוספים, למה, עם מי אנחנו משתפים אותו, ואילו זכויות יש לכם/ן לגביו.
+          החלק הראשון עוסק באתר 5fingers.org.il, והחלק השני באפליקציית חמש אצבעות.
         </p>
+        <nav aria-label="חלקי המדיניות" className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          <a href="#app" className={link}>מדיניות הפרטיות של האפליקציה</a>
+          <a href="#app-en" className={link} lang="en" dir="ltr">App privacy policy in English</a>
+        </nav>
 
         <Section title="מי אחראי על המידע">
           <p>
-            האתר מופעל בידי {OWNER.name}
-            {OWNER.registration && ` (${OWNER.registration})`}. לכל שאלה על המידע שלכם אפשר לפנות אלינו בפרטים
-            שבסוף העמוד.
+            האתר מופעל בידי {OWNER.name} ({OWNER.registration}), המוכרת גם בשם {OWNER.knownAs}. לכל שאלה על המידע שלכם אפשר לפנות אלינו בפרטים
+            שבסוף החלק הזה.
           </p>
         </Section>
 
@@ -191,6 +200,9 @@ export default function PrivacyPage() {
         <p className="mt-14 pt-6 border-t border-navy/10 text-navy/65 text-sm">
           עדכון אחרון של המדיניות: {LAST_UPDATED}. אם נשנה את המדיניות, נעדכן את העמוד הזה ואת התאריך.
         </p>
+
+        <AppPrivacy policy={APP_PRIVACY_HE} linkClass={link} />
+        <AppPrivacy policy={APP_PRIVACY_EN} linkClass={link} />
       </article>
     </main>
   )
